@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BUYING THE BEST – Curated Finds</title>
+  <meta name="description" content="BUYING THE BEST – clean, affiliate-ready product picks and reviews." />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Cute, friendly fonts with sober vibes -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Sober, calm palette */
+      --bg: #f7f7f8;
+      --card: #ffffff;
+      --text: #1f2937;     /* slate-800 */
+      --muted: #6b7280;    /* slate-500 */
+      --brand: #6d83f2;    /* soft indigo */
+      --brand-2: #ffd8e1;  /* baby rose */
+      --accent: #d1e8ff;   /* soft sky */
+      --border: #e5e7eb;   /* gray-200 */
+      --ok: #10b981;       /* emerald */
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 10% -20%, var(--accent), transparent 50%),
+                  radial-gradient(900px 500px at 110% 0%, var(--brand-2), transparent 50%),
+                  var(--bg);
+    }
+
+    /* Layout */
+    .container{ width:min(1100px, 92%); margin-inline:auto }
+
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(8px);
+      background:color-mix(in srgb, var(--bg) 70%, white 30%);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{ display:flex; align-items:center; gap:16px; padding:14px 0 }
+    .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:linear-gradient(135deg, var(--brand), #9bb1ff 60%);
+      position:relative; box-shadow: var(--shadow);
+    }
+    .logo::after{
+      content:"★"; position:absolute; inset:0; display:grid; place-items:center; font-size:18px; color:white;
+      text-shadow:0 1px 2px rgba(0,0,0,.2);
+    }
+    .title{ font: 700 20px/1.1 Quicksand, Inter; letter-spacing:.3px; color:var(--text) }
+    .tagline{ color:var(--muted); font-size:14px }
+
+    .searchbar{ margin-left:auto; display:flex; align-items:center; gap:10px }
+    .input{
+      width:min(400px, 56vw);
+      padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:white;
+      font-size:15px; outline:none;
+    }
+    .filter{ padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:white; cursor:pointer }
+
+    /* Hero */
+    .hero{ padding:40px 0 18px }
+    .hero h1{ font: 700 clamp(26px, 3.6vw, 42px) /1.12 Quicksand, Inter; margin:0 0 8px }
+    .hero p{ color:var(--muted); margin:0 }
+
+    /* Chips */
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px }
+    .chip{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--border); background:var(--card); border-radius:999px; cursor:pointer; font-weight:500 }
+    .chip[data-active="true"]{ border-color:transparent; background:linear-gradient(0deg, #fff, #fff), linear-gradient(135deg, var(--brand), #9bb1ff); background-origin:border-box; border:2px solid transparent; box-shadow: var(--shadow) }
+
+    /* Grid */
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:18px; margin:16px 0 36px }
+
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:var(--radius-xl); overflow:hidden; box-shadow: var(--shadow);
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover{ transform: translateY(-2px) }
+    .thumb{ aspect-ratio: 4/3; background:#f3f4f6; display:block }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block }
+    .meta{ padding:14px 14px 0 }
+    .meta h3{ font:700 17px/1.25 Quicksand, Inter; margin:0 0 6px }
+    .meta .price{ font-weight:600 }
+    .meta .stars{ color:#f59e0b; font-size:14px; letter-spacing:1px }
+    .desc{ color:var(--muted); font-size:14px; margin:8px 0 12px }
+    .cta-row{ display:flex; gap:10px; padding:0 14px 14px }
+    .btn{ flex:1; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:white; text-decoration:none; color:var(--text); text-align:center; font-weight:600 }
+    .btn.primary{ background:linear-gradient(135deg, var(--brand), #9bb1ff); color:white; border:none }
+
+    /* Footer */
+    footer{ border-top:1px solid var(--border); padding:20px 0 40px; color:var(--muted); font-size:14px }
+    .footgrid{ display:grid; grid-template-columns: 1fr; gap:10px }
+    .footgrid a{ color:inherit }
+
+    /* Utilities */
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+    @media (min-width: 720px){ .footgrid{ grid-template-columns: 2fr 1fr 1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <a class="brand" href="#" aria-label="BUYING THE BEST home">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <div class="title">BUYING THE BEST</div>
+          <div class="tagline">Sober colours. Cute fonts. Only the good stuff.</div>
+        </div>
+      </a>
+
+      <div class="searchbar">
+        <label for="q" class="sr-only">Search products</label>
+        <input id="q" class="input" type="search" placeholder="Search picks… (e.g., ‘wireless earbuds’)" />
+        <select id="category" class="filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option>Tech</option>
+          <option>Home</option>
+          <option>Beauty</option>
+          <option>Kitchen</option>
+          <option>Fitness</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="welcome">
+      <h1 id="welcome">Curated Amazon finds you’ll actually love</h1>
+      <p>Hand‑picked products, quick summaries, and direct links. Updated as we discover better picks.</p>
+
+      <div class="chips" role="list" aria-label="Popular filters">
+        <button class="chip" data-filter="Tech" role="listitem">🔌 Tech</button>
+        <button class="chip" data-filter="Home" role="listitem">🏠 Home</button>
+        <button class="chip" data-filter="Beauty" role="listitem">💄 Beauty</button>
+        <button class="chip" data-filter="Kitchen" role="listitem">🍳 Kitchen</button>
+        <button class="chip" data-filter="Fitness" role="listitem">💪 Fitness</button>
+      </div>
+    </section>
+
+    <!-- PRODUCT GRID (Duplicate and replace placeholders with your affiliate data) -->
+    <section aria-label="Featured picks">
+      <div class="grid" id="grid">
+        <!-- Card 1 -->
+        <article class="card" data-category="Tech" data-title="Noise‑Canceling Headphones">
+          <a class="thumb" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener" aria-label="Open on Amazon">
+            <img src="https://via.placeholder.com/800x600.png?text=Headphones" alt="Matte black over‑ear headphones on soft background" loading="lazy">
+          </a>
+          <div class="meta">
+            <h3>Noise‑Canceling Headphones</h3>
+            <div class="stars" aria-label="Rated 4.7 out of 5">★★★★★</div>
+            <div class="price">₹ ₹ ₹</div>
+            <p class="desc">Rich sound, comfy fit, and great battery life—our go‑to under ₹15k.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#" aria-label="Read quick review">Quick review</a>
+            <a class="btn primary" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-category="Kitchen" data-title="Ceramic Non‑stick Pan">
+          <a class="thumb" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener" aria-label="Open on Amazon">
+            <img src="https://via.placeholder.com/800x600.png?text=Ceramic+Pan" alt="Cream ceramic pan with wooden handle" loading="lazy">
+          </a>
+          <div class="meta">
+            <h3>Ceramic Non‑stick Pan</h3>
+            <div class="stars" aria-label="Rated 4.5 out of 5">★★★★☆</div>
+            <div class="price">₹₹</div>
+            <p class="desc">Even heating and easy cleanup—perfect for eggs, veggies, and more.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#">Quick review</a>
+            <a class="btn primary" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" data-category="Beauty" data-title="Hydrating Lip Balm">
+          <a class="thumb" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener" aria-label="Open on Amazon">
+            <img src="https://via.placeholder.com/800x600.png?text=Lip+Balm" alt="Pastel lip balm tubes" loading="lazy">
+          </a>
+          <div class="meta">
+            <h3>Hydrating Lip Balm</h3>
+            <div class="stars" aria-label="Rated 4.6 out of 5">★★★★★</div>
+            <div class="price">₹</div>
+            <p class="desc">Buttery smooth with a hint of tint—no stickiness.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#">Quick review</a>
+            <a class="btn primary" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" data-category="Home" data-title="Soft Throw Blanket">
+          <a class="thumb" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener" aria-label="Open on Amazon">
+            <img src="https://via.placeholder.com/800x600.png?text=Throw+Blanket" alt="Cream knit throw blanket on a couch" loading="lazy">
+          </a>
+          <div class="meta">
+            <h3>Soft Throw Blanket</h3>
+            <div class="stars" aria-label="Rated 4.4 out of 5">★★★★☆</div>
+            <div class="price">₹₹</div>
+            <p class="desc">Cozy and breathable—ideal for movie nights and naps.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#">Quick review</a>
+            <a class="btn primary" href="https://www.amazon.in/dp/REPLACE_ASIN?tag=YOUR_TAG" target="_blank" rel="nofollow sponsored noopener">View on Amazon</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Disclosure (Amazon Associates requirement) -->
+    <section class="container" aria-label="Disclosure">
+      <p style="background: #fff; border:1px solid var(--border); border-radius: var(--radius-lg); padding:14px 16px; color:var(--muted); box-shadow: var(--shadow);">
+        <strong>Disclosure:</strong> As an Amazon Associate, we earn from qualifying purchases. Links on this site may be affiliate links.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footgrid">
+      <div>
+        <strong>BUYING THE BEST</strong>
+        <p class="tagline">Minimal design. Cute fonts. Thoughtful picks.</p>
+      </div>
+      <div>
+        <strong>Pages</strong><br>
+        <a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Privacy</a>
+      </div>
+      <div>
+        <strong>Follow</strong><br>
+        <a href="#" aria-label="Instagram">Instagram</a> · <a href="#" aria-label="YouTube">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Simple filter + search for product cards ---
+    const q = document.getElementById('q');
+    const cat = document.getElementById('category');
+    const chips = document.querySelectorAll('.chip');
+    const cards = () => Array.from(document.querySelectorAll('.card'));
+
+    function applyFilters(){
+      const term = (q.value || '').toLowerCase().trim();
+      const category = cat.value;
+      cards().forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const c = card.dataset.category;
+        const visibleByCat = category === 'all' || c === category;
+        const visibleByTerm = !term || title.includes(term);
+        card.style.display = (visibleByCat && visibleByTerm) ? '' : 'none';
+      });
+    }
+
+    q.addEventListener('input', applyFilters);
+    cat.addEventListener('change', applyFilters);
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.dataset.active = 'false');
+      chip.dataset.active = 'true';
+      const value = chip.getAttribute('data-filter');
+      cat.value = value;
+      applyFilters();
+    }));
+
+    // Mark first chip active by default for a cute touch
+    if (chips[0]) chips[0].dataset.active = 'true';
+
+    // --- Optional: track outbound clicks (respecting privacy; no cookies) ---
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*="amazon."]');
+      if (!a) return;
+      try {
+        // Basic, anonymous event log in console only
+        console.log('Amazon click', { href: a.href, ts: new Date().toISOString() });
+      } catch(_){}
+    });
+  </script>
+</body>
+</html>
